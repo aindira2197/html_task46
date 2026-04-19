@@ -1,0 +1,82 @@
+<html>
+<head>
+    <title>Comment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Comment System</h1>
+    <form id="comment-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+        <label for="comment">Comment:</label>
+        <textarea id="comment" name="comment"></textarea><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <div id="comments">
+        <h2>Comments:</h2>
+        <ul id="comment-list">
+            <li>
+                <span>John Doe</span>
+                <span>john.doe@example.com</span>
+                <p>This is a sample comment.</p>
+            </li>
+            <li>
+                <span>Jane Doe</span>
+                <span>jane.doe@example.com</span>
+                <p>This is another sample comment.</p>
+            </li>
+        </ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+<div id="comment-template" style="display: none;">
+    <li>
+        <span id="name"></span>
+        <span id="email"></span>
+        <p id="comment-text"></p>
+    </li>
+</div>
+<script>
+    const commentForm = document.getElementById('comment-form');
+    const commentList = document.getElementById('comment-list');
+    const commentTemplate = document.getElementById('comment-template');
+    commentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const comment = document.getElementById('comment').value;
+        const newComment = commentTemplate.innerHTML;
+        const li = document.createElement('li');
+        li.innerHTML = newComment;
+        li.querySelector('#name').textContent = name;
+        li.querySelector('#email').textContent = email;
+        li.querySelector('#comment-text').textContent = comment;
+        commentList.appendChild(li);
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('comment').value = '';
+    });
+</script>
+<style>
+    #comments {
+        margin-top: 20px;
+    }
+    #comment-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    #comment-list li {
+        border-bottom: 1px solid #ccc;
+        padding: 10px;
+    }
+    #comment-list li:last-child {
+        border-bottom: none;
+    }
+    #comment-template {
+        display: none;
+    }
+</style>
